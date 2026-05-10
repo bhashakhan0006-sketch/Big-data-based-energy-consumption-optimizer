@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Show Suggestions - Big Data Energy Consumption Optimizer</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #0a0a0a;
+        font-family: Arial, sans-serif;
+        color: #fff;
+    }
+
+    .navbar {
+        width: 100%;
+        background: #111;
+        padding: 15px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        border-bottom: 2px solid cyan;
+    }
+
+    .container {
+        width: 90%;
+        margin: 40px auto;
+    }
+
+    .suggestion-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .card {
+        background: #1a1a1a;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #333;
+        box-shadow: 0 0 20px rgba(0,255,255,0.15);
+        transition: 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 30px cyan;
+    }
+
+    .card h3 {
+        color: cyan;
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .icon {
+        font-size: 40px;
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        color: cyan;
+        opacity: 0.4;
+        animation: float 2s infinite ease-in-out;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0px); }
+    }
+
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+    Big Data Energy Consumption Optimizer – Show Suggestions
+</div>
+
+<div class="container">
+
+    <h2 style="color: cyan; margin-bottom: 20px;">AI Recommended Energy-Saving Suggestions</h2>
+
+    <div class="suggestion-list" id="suggestionBox"></div>
+
+</div>
+
+<script>
+    // --------------------------------------
+    // AI-Based Dynamic Suggestions
+    // --------------------------------------
+
+    const suggestions = [
+        {
+            title: "Shift Appliance Usage",
+            msg: "Run washing machines and heaters during off-peak hours to reduce load costs.",
+            icon: "⚡"
+        },
+        {
+            title: "Reduce Phantom Load",
+            msg: "Turn off unused devices at night or use smart plugs to cut standby power.",
+            icon: "🔌"
+        },
+        {
+            title: "Optimize AC Temperature",
+            msg: "Keep AC at 24°C–26°C to reduce electricity usage by 25%.",
+            icon: "❄️"
+        },
+        {
+            title: "Use Energy-Efficient Lighting",
+            msg: "Switch to LED bulbs to save up to 50% on lighting energy.",
+            icon: "💡"
+        },
+        {
+            title: "Schedule Heavy Appliances",
+            msg: "Avoid using ovens, irons, and motors during peak load periods.",
+            icon: "⏱️"
+        },
+        {
+            title: "Monitor Real-Time Usage",
+            msg: "Track high-load spikes and act immediately to maintain optimized usage.",
+            icon: "📈"
+        },
+        {
+            title: "Enable Smart Power Mode",
+            msg: "Use smart home energy-saving modes to automatically reduce load during peaks.",
+            icon: "🏠"
+        },
+        {
+            title: "Upgrade Inefficient Appliances",
+            msg: "Replace old appliances with 5-star rated units for long-term savings.",
+            icon: "🔋"
+        }
+    ];
+
+    function loadSuggestions() {
+        const box = document.getElementById("suggestionBox");
+        box.innerHTML = "";
+
+        suggestions.forEach(s => {
+            const card = document.createElement("div");
+            card.className = "card";
+
+            card.innerHTML = `
+                <span class="icon">${s.icon}</span>
+                <h3>${s.title}</h3>
+                <p>${s.msg}</p>
+            `;
+
+            box.appendChild(card);
+        });
+    }
+
+    loadSuggestions();
+
+    // Auto-refresh suggestions every 5 seconds (optional)
+    // setInterval(loadSuggestions, 5000);
+
+</script>
+
+</body>
+</html>

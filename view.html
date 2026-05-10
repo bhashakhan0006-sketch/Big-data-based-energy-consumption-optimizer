@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Predictions - Big Data Energy Consumption Optimizer</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+
+<style>
+    body {
+        margin: 0;
+        background: #0a0a0a;
+        font-family: Arial, sans-serif;
+        color: #fff;
+    }
+
+    .navbar {
+        width: 100%;
+        background: #111;
+        padding: 15px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        border-bottom: 2px solid cyan;
+    }
+
+    .container {
+        width: 90%;
+        margin: 40px auto;
+    }
+
+    .prediction-grid {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .card {
+        background: #1a1a1a;
+        padding: 20px;
+        border-radius: 12px;
+        flex: 1;
+        text-align: center;
+        border: 1px solid #333;
+        box-shadow: 0 0 15px rgba(0,255,255,0.2);
+        transition: 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 25px cyan;
+    }
+
+    .card h2 {
+        color: cyan;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .chart-box {
+        background: #1a1a1a;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #333;
+        box-shadow: 0 0 20px rgba(0,255,255,0.15);
+    }
+
+    #chart {
+        width: 100%;
+        height: 400px;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+    Big Data Energy Consumption Optimizer – View Predictions
+</div>
+
+<div class="container">
+
+    <!-- Prediction Cards -->
+    <div class="prediction-grid">
+        <div class="card">
+            <h2>Predicted Load</h2>
+            <p id="loadValue">Loading...</p>
+        </div>
+        <div class="card">
+            <h2>Peak Hour</h2>
+            <p id="peakValue">Loading...</p>
+        </div>
+        <div class="card">
+            <h2>Estimated Cost</h2>
+            <p id="costValue">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-box">
+        <h2 style="color: cyan;">24-Hour Load Forecast</h2>
+        <div id="chart"></div>
+    </div>
+
+</div>
+
+<script>
+    // -----------------------------
+    // Random Prediction Simulation
+    // -----------------------------
+    function generatePrediction() {
+        document.getElementById("loadValue").innerText = 
+            Math.floor(Math.random() * 150) + 50 + " kWh";
+
+        document.getElementById("peakValue").innerText = 
+            (Math.floor(Math.random() * 12) + 6) + ":00 PM";
+
+        document.getElementById("costValue").innerText = 
+            "₹" + (Math.random() * 300 + 200).toFixed(2);
+    }
+
+    setInterval(generatePrediction, 2000);
+    generatePrediction();
+
+    // -----------------------------
+    // D3.js Forecast Chart
+    // -----------------------------
+    const width = 900;
+    const height = 350;
+
+    const svg = d3.select("#chart")
+        .append("svg")
+        .attr("width", width)
+        .attr("height", height);
+
+    let forecastData = d3.range(24).map(() => Math.floor(Math.random() * 150) + 50);
+
+    const x = d3.scaleLinear().domain([0, 23]).range([50, width - 20]);
+    const y = d3.scaleLinear().domain([0, 250]).range([height - 30, 20]);
+
+    const line = d3.line()
+        .x((d, i) => x(i))
+        .y(d => y(d))
+        .curve(d3.curveMonotoneX);
+
+    svg.append("path")
+        .datum(forecastData)
+        .attr("id", "forecastLine")
+        .attr("fill", "none")
+        .attr("stroke", "cyan")
+        .attr("stroke-width", 3);
+
+    // Axes
+    svg.append("g")
+        .attr("transform", `translate(0,${height - 30})`)
+        .call(d3.axisBottom(x).ticks(24))
+        .attr("color", "#ccc");
+
+    svg.append("g")
+        .attr("transform", `translate(50,0)`)
+        .call(d3.axisLeft(y).ticks(10))
+        .attr("color", "#ccc");
+
+    function updateChart() {
+        forecastData = d3.range(24).map(() => Math.floor(Math.random() * 150) + 50);
+
+        d3.select("#forecastLine")
+            .datum(forecastData)
+            .transition()
+            .duration(1500)
+            .attr("d", line);
+    }
+
+    setInterval(updateChart, 4000);
+</script>
+
+</body>
+</html>
